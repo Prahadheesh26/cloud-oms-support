@@ -1,0 +1,10 @@
+name: ci
+on: [push]
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t oms:ci .
+      - run: docker run -d -p 8000:8000 oms:ci
+      - run: sleep 3 && curl -f http://localhost:8000/health
